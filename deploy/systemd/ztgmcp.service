@@ -1,0 +1,22 @@
+[Unit]
+Description=ztgmcp - Native Rust Telegram MTProto MCP Server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+EnvironmentFile=/etc/ztgmcp/env
+Environment=MCP_TRANSPORT=http
+Environment=MCP_HOST=127.0.0.1
+Environment=MCP_PORT=8765
+ExecStart=/usr/local/bin/ztgmcp /var/lib/ztgmcp/media
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/ztgmcp
+MemoryMax=64M
+
+[Install]
+WantedBy=multi-user.target
